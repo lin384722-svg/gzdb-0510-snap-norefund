@@ -10,7 +10,6 @@ body{font-family:'PingFang SC','Helvetica Neue','Microsoft YaHei',sans-serif;bac
 .content{padding:28px 36px;display:flex;flex-direction:column;gap:20px;}
 .card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.08);}
 .card-title{color:white;font-size:13px;font-weight:700;padding:10px 18px;letter-spacing:.5px;}
-.section-sep{border-top:2px dashed #d0dbe8;margin:4px 0;}
 .table-wrap{overflow-x:auto;}.table-wrap.inner{border-radius:0 0 8px 8px;}
 table{width:max-content;min-width:100%;border-collapse:collapse;font-size:13px;}
 thead th{padding:9px 18px;text-align:center;white-space:nowrap;font-size:12px;font-weight:600;}
@@ -20,10 +19,8 @@ tbody tr:hover td{background:#f7f9fc!important;}
 .td-left{text-align:left!important;padding-left:18px!important;font-weight:500!important;color:#3a4a5c!important;}
 .total-row{background:#f7f9fc;font-weight:700;color:#2d4d7a;}
 .total-row td{padding:9px 18px!important;}
-.subtotal-row{background:#f2f6f0;}.subtotal-cell{font-weight:600;color:#2e5a40;}.subtotal-cell.strong{font-weight:800;}
 .grand-total-row{background:#3a5a8a;color:white;font-weight:800;}.grand-total-row th{padding:11px 18px;}
 .alert-cell{background:#fdf0ee!important;color:#c0392b!important;font-weight:700!important;}
-.rhythm-tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;}
 .ch-block{border-bottom:1px solid #edf0f5;}.ch-block:last-child{border-bottom:none;}
 .ch-block[open] .expand-hint{display:none;}
 .ch-summary{padding:11px 18px;cursor:pointer;list-style:none;user-select:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;transition:.15s;}
@@ -52,150 +49,99 @@ html{scroll-behavior:smooth;}
 <nav class="topnav">
   <div class="logo">📦 未退款快照</div>
   <a href="#snap-top">渠道 / 年级 / 达人</a>
+  <a href="#date-section">④ 渠道×日期</a>
+  <a href="#inf-date-section">⑤ 达人×日期</a>
 </nav>
 <div class="hero">
-  <div class="hero-eyebrow">
-    <span class="hero-eyebrow-tag">达播数据播报</span>
-    <span class="hero-eyebrow-dot"></span>
-    <span class="hero-eyebrow-date">📅 春11期 · 0510</span>
-  </div>
+  <div class="hero-eyebrow"><span class="hero-eyebrow-tag">达播数据播报</span><span class="hero-eyebrow-dot"></span><span class="hero-eyebrow-date">📅 春11期 · 0510</span></div>
   <div class="hero-title">📦 未退款订单快照<span class="period">春11期0510</span></div>
   <div class="hero-meta">
     <div class="hero-meta-item"><div class="hero-meta-val big">412</div><div class="hero-meta-lbl">快照单量（0510）</div></div>
     <div class="hero-meta-sep"></div>
     <div class="hero-meta-item"><div class="hero-meta-val">1904</div><div class="hero-meta-lbl">七日未退款合计</div></div>
     <div class="hero-meta-sep"></div>
-    <div class="hero-meta-item"><div class="hero-meta-val">5</div><div class="hero-meta-lbl">渠道数</div></div>
+    <div class="hero-meta-item"><div class="hero-meta-val">4</div><div class="hero-meta-lbl">渠道数</div></div>
     <div class="hero-meta-info">口径：订单状态 ≠ 已关闭<br>七日范围：2026-05-04 ~ 2026-05-10</div>
   </div>
 </div>
-<div class="content" id="snap-top"><div class="card"><div class="card-title" style="background:#4a6fa5;">渠道对比</div>
+<div class="content" id="snap-top">
+<div class="card"><div class="card-title" style="background:#4a6fa5;">渠道对比</div>
+  <div class="tip">异常标红：退款率&gt;20% ｜ 主动加微率&lt;10% ｜ 撞库率&gt;20%</div>
   <div class="table-wrap"><table>
-    <thead><tr style="background:#edf2f9;color:#2d4d7a;">
-      <th>渠道</th><th>未退款订单</th><th>主动加微率</th><th>退款率</th><th>撞库率</th>
-    </tr></thead><tbody><tr><td class="td-left"><span class="ch-dot" style="background:#5c3d8f;"></span>最小年轮</td>
-      <td>285</td><td >51.9%</td>
-      <td >13.4%</td>
-      <td class="alert-cell">96.1%</td></tr><tr><td class="td-left"><span class="ch-dot" style="background:#2a5298;"></span>格物致知</td>
-      <td>117</td><td >41%</td>
-      <td >18.8%</td>
-      <td class="alert-cell">53%</td></tr><tr><td class="td-left"><span class="ch-dot" style="background:#2e6b4f;"></span>领航</td>
-      <td>0</td><td class="alert-cell">0%</td>
-      <td class="alert-cell">100%</td>
-      <td >0%</td></tr><tr><td class="td-left"><span class="ch-dot" style="background:#999;"></span>未知渠道</td>
-      <td>5</td><td >40%</td>
-      <td >0%</td>
-      <td class="alert-cell">40%</td></tr><tr><td class="td-left"><span class="ch-dot" style="background:#7b5e00;"></span>山东深山</td>
-      <td>5</td><td >100%</td>
-      <td >0%</td>
-      <td class="alert-cell">100%</td></tr><tr class="total-row"><td class="td-left">总计</td><td>412</td><td></td><td></td><td></td></tr>
-  </tbody></table></div></div><div class="card"><div class="card-title" style="background:#4a6fa5;">分年级进量</div>
+    <thead><tr style="background:#edf2f9;color:#2d4d7a;"><th>渠道</th><th>未退款订单</th><th>主动加微率</th><th>退款率</th><th>撞库率</th></tr></thead>
+    <tbody><tr><td class="td-left"><span class="ch-dot" style="background:#5c3d8f;"></span>最小年轮</td><td>285</td><td >51.9%</td><td >13.4%</td><td >5.3%</td></tr><tr><td class="td-left"><span class="ch-dot" style="background:#2a5298;"></span>格物致知</td><td>117</td><td >41.0%</td><td >18.8%</td><td >3.4%</td></tr><tr><td class="td-left"><span class="ch-dot" style="background:#999;"></span>未知渠道</td><td>5</td><td >40.0%</td><td >0.0%</td><td >20.0%</td></tr><tr><td class="td-left"><span class="ch-dot" style="background:#7b5e00;"></span>山东深山</td><td>5</td><td >100.0%</td><td >0.0%</td><td >0.0%</td></tr><tr class="total-row"><td class="td-left">总计</td><td>412</td><td></td><td></td><td></td></tr></tbody></table></div></div>
+<div class="card"><div class="card-title" style="background:#4a6fa5;">分年级进量</div>
   <div class="table-wrap"><table>
-    <thead><tr style="background:#edf2f9;color:#2d4d7a;"><th>年级</th><th>未退款订单</th><th>占比</th></tr></thead><tbody><tr><td class="td-left">初三(升高一)</td><td>389</td><td>94.4%</td></tr><tr><td class="td-left">高一(升高二)</td><td>17</td><td>4.1%</td></tr><tr><td class="td-left">高二(升高三)</td><td>6</td><td>1.5%</td></tr><tr class="total-row"><td class="td-left">总计</td><td>412</td><td>100%</td></tr></tbody></table></div></div><div class="card"><div class="card-title" style="background:#4a6fa5;">分达人进量</div><div class="tip">点击渠道展开达人详情</div><details class="ch-block"><summary class="ch-summary">
+    <thead><tr style="background:#edf2f9;color:#2d4d7a;"><th>年级</th><th>未退款订单</th><th>占比</th></tr></thead>
+    <tbody><tr><td class="td-left">初三(升高一)</td><td>389</td><td>94.4%</td></tr><tr><td class="td-left">高一(升高二)</td><td>17</td><td>4.1%</td></tr><tr><td class="td-left">高二(升高三)</td><td>6</td><td>1.5%</td></tr><tr class="total-row"><td class="td-left">总计</td><td>412</td><td>100%</td></tr></tbody></table></div></div>
+<div class="card"><div class="card-title" style="background:#4a6fa5;">分达人进量</div>
+  <div class="tip">点击渠道展开达人详情</div><details class="ch-block"><summary class="ch-summary">
       <span class="ch-dot lg" style="background:#5c3d8f;"></span>
       <span class="ch-name">最小年轮</span><span class="ch-badge">未退款 285单</span>
       <span class="expand-hint">展开 ▸</span></summary>
     <div class="table-wrap inner"><table>
-      <thead><tr style="background:#edf2f9;color:#2d4d7a;">
-        <th>达人名称</th><th>未退款</th>
-      </tr></thead><tbody><tr><td class="td-left">李老师讲初升高</td><td>83</td></tr><tr><td class="td-left">李主任聊升学</td><td>44</td></tr><tr><td class="td-left">千佰惠公司聂老师</td><td>27</td></tr><tr><td class="td-left">青年教师讲选科</td><td>21</td></tr><tr><td class="td-left">行知老师讲规划</td><td>21</td></tr><tr><td class="td-left">刘老师讲中考a</td><td>19</td></tr><tr><td class="td-left">王老师说选科</td><td>15</td></tr><tr><td class="td-left">初升高升学规划</td><td>11</td></tr><tr><td class="td-left">郝老师聊选科-行知</td><td>10</td></tr><tr><td class="td-left">升学规划.田雨</td><td>8</td></tr><tr><td class="td-left">田老师讲选科</td><td>7</td></tr><tr><td class="td-left">晶晶老师升学规划</td><td>6</td></tr><tr><td class="td-left">珊伊老师讲高考</td><td>5</td></tr><tr><td class="td-left">初升高升学规划.</td><td>3</td></tr><tr><td class="td-left">赵老师讲选科</td><td>3</td></tr><tr><td class="td-left">董老师讲选科</td><td>2</td></tr></tbody></table></div></details><details class="ch-block"><summary class="ch-summary">
+      <thead><tr style="background:#edf2f9;color:#2d4d7a;"><th>达人名称</th><th>总单</th><th>未退款</th><th>加微率</th><th>退款率</th><th>撞库率</th></tr></thead>
+      <tbody><tr><td class="td-left">李老师讲初升高</td><td>83</td></tr><tr><td class="td-left">李主任聊升学</td><td>44</td></tr><tr><td class="td-left">千佰惠公司聂老师</td><td>27</td></tr><tr><td class="td-left">青年教师讲选科</td><td>21</td></tr><tr><td class="td-left">行知老师讲规划</td><td>21</td></tr><tr><td class="td-left">刘老师讲中考a</td><td>19</td></tr><tr><td class="td-left">王老师说选科</td><td>15</td></tr><tr><td class="td-left">初升高升学规划</td><td>11</td></tr><tr><td class="td-left">郝老师聊选科-行知</td><td>10</td></tr><tr><td class="td-left">升学规划.田雨</td><td>8</td></tr><tr><td class="td-left">田老师讲选科</td><td>7</td></tr><tr><td class="td-left">晶晶老师升学规划</td><td>6</td></tr><tr><td class="td-left">珊伊老师讲高考</td><td>5</td></tr><tr><td class="td-left">初升高升学规划.</td><td>3</td></tr><tr><td class="td-left">赵老师讲选科</td><td>3</td></tr><tr><td class="td-left">董老师讲选科</td><td>2</td></tr></tbody></table></div></details><details class="ch-block"><summary class="ch-summary">
       <span class="ch-dot lg" style="background:#2a5298;"></span>
       <span class="ch-name">格物致知</span><span class="ch-badge">未退款 117单</span>
       <span class="expand-hint">展开 ▸</span></summary>
     <div class="table-wrap inner"><table>
-      <thead><tr style="background:#edf2f9;color:#2d4d7a;">
-        <th>达人名称</th><th>未退款</th>
-      </tr></thead><tbody><tr><td class="td-left">樊老师读书分享</td><td>55</td></tr><tr><td class="td-left">刘主任升学问答（哔哒教育）</td><td>45</td></tr><tr><td class="td-left">文老师升学规划课堂</td><td>17</td></tr></tbody></table></div></details><details class="ch-block"><summary class="ch-summary">
+      <thead><tr style="background:#edf2f9;color:#2d4d7a;"><th>达人名称</th><th>总单</th><th>未退款</th><th>加微率</th><th>退款率</th><th>撞库率</th></tr></thead>
+      <tbody><tr><td class="td-left">樊老师读书分享</td><td>55</td></tr><tr><td class="td-left">刘主任升学问答（哔哒教育）</td><td>45</td></tr><tr><td class="td-left">文老师升学规划课堂</td><td>17</td></tr></tbody></table></div></details><details class="ch-block"><summary class="ch-summary">
       <span class="ch-dot lg" style="background:#999;"></span>
       <span class="ch-name">未知渠道</span><span class="ch-badge">未退款 5单</span>
       <span class="expand-hint">展开 ▸</span></summary>
     <div class="table-wrap inner"><table>
-      <thead><tr style="background:#edf2f9;color:#2d4d7a;">
-        <th>达人名称</th><th>未退款</th>
-      </tr></thead><tbody><tr><td class="td-left">未知达人</td><td>5</td></tr></tbody></table></div></details><details class="ch-block"><summary class="ch-summary">
+      <thead><tr style="background:#edf2f9;color:#2d4d7a;"><th>达人名称</th><th>总单</th><th>未退款</th><th>加微率</th><th>退款率</th><th>撞库率</th></tr></thead>
+      <tbody><tr><td class="td-left">未知达人</td><td>5</td></tr></tbody></table></div></details><details class="ch-block"><summary class="ch-summary">
       <span class="ch-dot lg" style="background:#7b5e00;"></span>
       <span class="ch-name">山东深山</span><span class="ch-badge">未退款 5单</span>
       <span class="expand-hint">展开 ▸</span></summary>
     <div class="table-wrap inner"><table>
-      <thead><tr style="background:#edf2f9;color:#2d4d7a;">
-        <th>达人名称</th><th>未退款</th>
-      </tr></thead><tbody><tr><td class="td-left">徐老师讲升学(欢喜）</td><td>5</td></tr></tbody></table></div></details></div><div class="card" id="date-section"><div class="card-title" style="background:#4a6fa5;">④ 渠道×日期（未退款进量）</div>
+      <thead><tr style="background:#edf2f9;color:#2d4d7a;"><th>达人名称</th><th>总单</th><th>未退款</th><th>加微率</th><th>退款率</th><th>撞库率</th></tr></thead>
+      <tbody><tr><td class="td-left">徐老师讲升学(欢喜）</td><td>5</td></tr></tbody></table></div></details></div>
+<div class="card" id="date-section"><div class="card-title" style="background:#4a6fa5;">④ 渠道×日期（未退款进量）</div>
   <div class="table-wrap"><table>
-    <thead>
-      <tr style="background:#3a5a8a;color:white;">
-        <th style="text-align:left;padding-left:18px;">渠道</th><th>05-04</th><th>05-05</th><th>05-06</th><th>05-07</th><th>05-08</th><th>05-09</th><th>05-10</th><th>合计</th>
-      </tr>
-    </thead>
+    <thead><tr style="background:#3a5a8a;color:white;"><th style="text-align:left;padding-left:18px;">渠道</th><th>05-04</th><th>05-05</th><th>05-06</th><th>05-07</th><th>05-08</th><th>05-09</th><th>05-10</th><th>合计</th></tr></thead>
     <tbody><tr><td class="td-left"><span class="ch-dot" style="background:#5c3d8f;"></span>最小年轮</td><td>10</td><td>33</td><td>133</td><td>169</td><td>200</td><td>264</td><td>285</td><td style="font-weight:800;color:#2d4d7a;">1094</td></tr><tr><td class="td-left"><span class="ch-dot" style="background:#2a5298;"></span>格物致知</td><td>3</td><td>45</td><td>23</td><td>105</td><td>90</td><td>108</td><td>117</td><td style="font-weight:800;color:#2d4d7a;">491</td></tr><tr><td class="td-left"><span class="ch-dot" style="background:#2e6b4f;"></span>领航</td><td>8</td><td>42</td><td>56</td><td>34</td><td>19</td><td>11</td><td></td><td style="font-weight:800;color:#2d4d7a;">170</td></tr><tr><td class="td-left"><span class="ch-dot" style="background:#6b4a38;"></span>福哥电商</td><td></td><td></td><td></td><td></td><td>52</td><td>37</td><td></td><td style="font-weight:800;color:#2d4d7a;">89</td></tr><tr><td class="td-left"><span class="ch-dot" style="background:#b5451b;"></span>杭州三只咪</td><td>2</td><td>5</td><td>11</td><td>10</td><td>8</td><td>1</td><td></td><td style="font-weight:800;color:#2d4d7a;">37</td></tr><tr><td class="td-left"><span class="ch-dot" style="background:#999;"></span>未知渠道</td><td></td><td></td><td></td><td>5</td><td>3</td><td>3</td><td>5</td><td style="font-weight:800;color:#2d4d7a;">16</td></tr><tr><td class="td-left"><span class="ch-dot" style="background:#7b5e00;"></span>山东深山</td><td></td><td></td><td></td><td></td><td></td><td></td><td>5</td><td style="font-weight:800;color:#2d4d7a;">5</td></tr><tr><td class="td-left"><span class="ch-dot" style="background:#5a3060;"></span>合肥徽起</td><td></td><td></td><td>2</td><td></td><td></td><td></td><td></td><td style="font-weight:800;color:#2d4d7a;">2</td></tr></tbody>
     <tfoot><tr class="grand-total-row"><th style="text-align:left;padding-left:18px;">合计</th><th>23</th><th>125</th><th>225</th><th>323</th><th>372</th><th>424</th><th>412</th><th>1904</th></tr></tfoot>
-  </table></div></div><div class="card" id="inf-date-section"><div class="card-title" style="background:#4a6fa5;">⑤ 达人×日期（未退款进量）</div>
-  <div class="tip">按渠道分组，展示七日各达人每日进量</div>
-  <details class="ch-block" open><summary class="ch-summary" style="background:#f0f3f8;">
+  </table></div></div>
+<div class="card" id="inf-date-section"><div class="card-title" style="background:#4a6fa5;">⑤ 达人×日期（未退款进量）</div>
+  <div class="tip">按渠道分组，七日各达人每日进量</div><details class="ch-block" open><summary class="ch-summary" style="background:#f0f3f8;">
       <span class="ch-dot lg" style="background:#5c3d8f;"></span>
-      <span class="ch-name">最小年轮</span>
-      <span class="ch-badge">未退款 1094单</span>
-      <span class="expand-hint">收起 ▾</span>
-    </summary>
+      <span class="ch-name">最小年轮</span><span class="ch-badge">未退款 1094单</span>
+      <span class="expand-hint">收起 ▾</span></summary>
     <div class="table-wrap inner"><table>
-      <thead><tr style="background:#edf2f9;color:#2d4d7a;">
-        <th style="text-align:left;padding-left:24px;">达人名称</th><th>05-04</th><th>05-05</th><th>05-06</th><th>05-07</th><th>05-08</th><th>05-09</th><th>05-10</th><th>合计</th>
-      </tr></thead>
-      <tbody><tr><td class="td-left" style="padding-left:24px;">李老师讲初升高</td><td>4</td><td></td><td>44</td><td>36</td><td>51</td><td>108</td><td>83</td><td style="font-weight:700;color:#2d4d7a;">326</td></tr><tr><td class="td-left" style="padding-left:24px;">千佰惠公司聂老师</td><td></td><td></td><td>15</td><td>33</td><td>20</td><td>16</td><td>27</td><td style="font-weight:700;color:#2d4d7a;">111</td></tr><tr><td class="td-left" style="padding-left:24px;">一线王老师讲选科</td><td></td><td>3</td><td>27</td><td>20</td><td>16</td><td>13</td><td></td><td style="font-weight:700;color:#2d4d7a;">79</td></tr><tr><td class="td-left" style="padding-left:24px;">刘老师讲中考a</td><td>2</td><td></td><td>5</td><td>13</td><td>19</td><td>17</td><td>19</td><td style="font-weight:700;color:#2d4d7a;">75</td></tr><tr><td class="td-left" style="padding-left:24px;">李主任聊升学</td><td></td><td></td><td></td><td></td><td></td><td>21</td><td>44</td><td style="font-weight:700;color:#2d4d7a;">65</td></tr><tr><td class="td-left" style="padding-left:24px;">行知老师讲规划</td><td></td><td>4</td><td>5</td><td>5</td><td>8</td><td>13</td><td>21</td><td style="font-weight:700;color:#2d4d7a;">56</td></tr><tr><td class="td-left" style="padding-left:24px;">郝老师聊选科-行知</td><td>1</td><td>1</td><td>10</td><td>4</td><td>13</td><td>11</td><td>10</td><td style="font-weight:700;color:#2d4d7a;">50</td></tr><tr><td class="td-left" style="padding-left:24px;">初升高升学规划</td><td></td><td></td><td></td><td>7</td><td>12</td><td>6</td><td>11</td><td style="font-weight:700;color:#2d4d7a;">36</td></tr><tr><td class="td-left" style="padding-left:24px;">升学规划.田雨</td><td>2</td><td>2</td><td></td><td>7</td><td>8</td><td>6</td><td>8</td><td style="font-weight:700;color:#2d4d7a;">33</td></tr><tr><td class="td-left" style="padding-left:24px;">董老师讲选科</td><td></td><td>4</td><td>6</td><td></td><td>10</td><td>8</td><td>2</td><td style="font-weight:700;color:#2d4d7a;">30</td></tr><tr><td class="td-left" style="padding-left:24px;">田老师讲选科</td><td></td><td></td><td>2</td><td></td><td>13</td><td>8</td><td>7</td><td style="font-weight:700;color:#2d4d7a;">30</td></tr><tr><td class="td-left" style="padding-left:24px;">晶晶老师升学规划</td><td>1</td><td>1</td><td>6</td><td>6</td><td>4</td><td>5</td><td>6</td><td style="font-weight:700;color:#2d4d7a;">29</td></tr><tr><td class="td-left" style="padding-left:24px;">初升高升学规划.</td><td></td><td></td><td></td><td></td><td>11</td><td>15</td><td>3</td><td style="font-weight:700;color:#2d4d7a;">29</td></tr><tr><td class="td-left" style="padding-left:24px;">珊伊老师讲高考</td><td></td><td>5</td><td>6</td><td>1</td><td>5</td><td>6</td><td>5</td><td style="font-weight:700;color:#2d4d7a;">28</td></tr><tr><td class="td-left" style="padding-left:24px;">蔡稳稳</td><td></td><td></td><td></td><td>26</td><td></td><td></td><td></td><td style="font-weight:700;color:#2d4d7a;">26</td></tr><tr><td class="td-left" style="padding-left:24px;">王老师说选科</td><td></td><td>2</td><td>4</td><td>2</td><td></td><td></td><td>15</td><td style="font-weight:700;color:#2d4d7a;">23</td></tr><tr><td class="td-left" style="padding-left:24px;">青年教师讲选科</td><td></td><td></td><td></td><td></td><td></td><td></td><td>21</td><td style="font-weight:700;color:#2d4d7a;">21</td></tr><tr><td class="td-left" style="padding-left:24px;">张老师高考规划</td><td></td><td></td><td></td><td></td><td>7</td><td>5</td><td></td><td style="font-weight:700;color:#2d4d7a;">12</td></tr></tbody>
-    </table></div></details><details class="ch-block" open><summary class="ch-summary" style="background:#f0f3f8;">
+      <thead><tr style="background:#edf2f9;color:#2d4d7a;"><th style="text-align:left;padding-left:24px;">达人名称</th><th>05-04</th><th>05-05</th><th>05-06</th><th>05-07</th><th>05-08</th><th>05-09</th><th>05-10</th><th>合计</th></tr></thead>
+      <tbody><tr><td class="td-left" style="padding-left:24px;">李老师讲初升高</td><td>4</td><td></td><td>44</td><td>36</td><td>51</td><td>108</td><td>83</td><td style="font-weight:700;color:#2d4d7a;">326</td></tr><tr><td class="td-left" style="padding-left:24px;">千佰惠公司聂老师</td><td></td><td></td><td>15</td><td>33</td><td>20</td><td>16</td><td>27</td><td style="font-weight:700;color:#2d4d7a;">111</td></tr><tr><td class="td-left" style="padding-left:24px;">一线王老师讲选科</td><td></td><td>3</td><td>27</td><td>20</td><td>16</td><td>13</td><td></td><td style="font-weight:700;color:#2d4d7a;">79</td></tr><tr><td class="td-left" style="padding-left:24px;">刘老师讲中考a</td><td>2</td><td></td><td>5</td><td>13</td><td>19</td><td>17</td><td>19</td><td style="font-weight:700;color:#2d4d7a;">75</td></tr><tr><td class="td-left" style="padding-left:24px;">李主任聊升学</td><td></td><td></td><td></td><td></td><td></td><td>21</td><td>44</td><td style="font-weight:700;color:#2d4d7a;">65</td></tr><tr><td class="td-left" style="padding-left:24px;">行知老师讲规划</td><td></td><td>4</td><td>5</td><td>5</td><td>8</td><td>13</td><td>21</td><td style="font-weight:700;color:#2d4d7a;">56</td></tr><tr><td class="td-left" style="padding-left:24px;">郝老师聊选科-行知</td><td>1</td><td>1</td><td>10</td><td>4</td><td>13</td><td>11</td><td>10</td><td style="font-weight:700;color:#2d4d7a;">50</td></tr><tr><td class="td-left" style="padding-left:24px;">初升高升学规划</td><td></td><td></td><td></td><td>7</td><td>12</td><td>6</td><td>11</td><td style="font-weight:700;color:#2d4d7a;">36</td></tr><tr><td class="td-left" style="padding-left:24px;">升学规划.田雨</td><td>2</td><td>2</td><td></td><td>7</td><td>8</td><td>6</td><td>8</td><td style="font-weight:700;color:#2d4d7a;">33</td></tr><tr><td class="td-left" style="padding-left:24px;">董老师讲选科</td><td></td><td>4</td><td>6</td><td></td><td>10</td><td>8</td><td>2</td><td style="font-weight:700;color:#2d4d7a;">30</td></tr><tr><td class="td-left" style="padding-left:24px;">田老师讲选科</td><td></td><td></td><td>2</td><td></td><td>13</td><td>8</td><td>7</td><td style="font-weight:700;color:#2d4d7a;">30</td></tr><tr><td class="td-left" style="padding-left:24px;">晶晶老师升学规划</td><td>1</td><td>1</td><td>6</td><td>6</td><td>4</td><td>5</td><td>6</td><td style="font-weight:700;color:#2d4d7a;">29</td></tr><tr><td class="td-left" style="padding-left:24px;">初升高升学规划.</td><td></td><td></td><td></td><td></td><td>11</td><td>15</td><td>3</td><td style="font-weight:700;color:#2d4d7a;">29</td></tr><tr><td class="td-left" style="padding-left:24px;">珊伊老师讲高考</td><td></td><td>5</td><td>6</td><td>1</td><td>5</td><td>6</td><td>5</td><td style="font-weight:700;color:#2d4d7a;">28</td></tr><tr><td class="td-left" style="padding-left:24px;">蔡稳稳</td><td></td><td></td><td></td><td>26</td><td></td><td></td><td></td><td style="font-weight:700;color:#2d4d7a;">26</td></tr><tr><td class="td-left" style="padding-left:24px;">王老师说选科</td><td></td><td>2</td><td>4</td><td>2</td><td></td><td></td><td>15</td><td style="font-weight:700;color:#2d4d7a;">23</td></tr><tr><td class="td-left" style="padding-left:24px;">青年教师讲选科</td><td></td><td></td><td></td><td></td><td></td><td></td><td>21</td><td style="font-weight:700;color:#2d4d7a;">21</td></tr><tr><td class="td-left" style="padding-left:24px;">张老师高考规划</td><td></td><td></td><td></td><td></td><td>7</td><td>5</td><td></td><td style="font-weight:700;color:#2d4d7a;">12</td></tr></tbody></table></div></details><details class="ch-block" open><summary class="ch-summary" style="background:#f0f3f8;">
       <span class="ch-dot lg" style="background:#2a5298;"></span>
-      <span class="ch-name">格物致知</span>
-      <span class="ch-badge">未退款 491单</span>
-      <span class="expand-hint">收起 ▾</span>
-    </summary>
+      <span class="ch-name">格物致知</span><span class="ch-badge">未退款 491单</span>
+      <span class="expand-hint">收起 ▾</span></summary>
     <div class="table-wrap inner"><table>
-      <thead><tr style="background:#edf2f9;color:#2d4d7a;">
-        <th style="text-align:left;padding-left:24px;">达人名称</th><th>05-04</th><th>05-05</th><th>05-06</th><th>05-07</th><th>05-08</th><th>05-09</th><th>05-10</th><th>合计</th>
-      </tr></thead>
-      <tbody><tr><td class="td-left" style="padding-left:24px;">樊老师读书分享</td><td>3</td><td>42</td><td>23</td><td>35</td><td>25</td><td>16</td><td>55</td><td style="font-weight:700;color:#2d4d7a;">199</td></tr><tr><td class="td-left" style="padding-left:24px;">刘主任升学问答（哔哒教育）</td><td></td><td></td><td></td><td>41</td><td>50</td><td>51</td><td>45</td><td style="font-weight:700;color:#2d4d7a;">187</td></tr><tr><td class="td-left" style="padding-left:24px;">文老师升学规划课堂</td><td></td><td>3</td><td></td><td>29</td><td>15</td><td>41</td><td>17</td><td style="font-weight:700;color:#2d4d7a;">105</td></tr></tbody>
-    </table></div></details><details class="ch-block" open><summary class="ch-summary" style="background:#f0f3f8;">
+      <thead><tr style="background:#edf2f9;color:#2d4d7a;"><th style="text-align:left;padding-left:24px;">达人名称</th><th>05-04</th><th>05-05</th><th>05-06</th><th>05-07</th><th>05-08</th><th>05-09</th><th>05-10</th><th>合计</th></tr></thead>
+      <tbody><tr><td class="td-left" style="padding-left:24px;">樊老师读书分享</td><td>3</td><td>42</td><td>23</td><td>35</td><td>25</td><td>16</td><td>55</td><td style="font-weight:700;color:#2d4d7a;">199</td></tr><tr><td class="td-left" style="padding-left:24px;">刘主任升学问答（哔哒教育）</td><td></td><td></td><td></td><td>41</td><td>50</td><td>51</td><td>45</td><td style="font-weight:700;color:#2d4d7a;">187</td></tr><tr><td class="td-left" style="padding-left:24px;">文老师升学规划课堂</td><td></td><td>3</td><td></td><td>29</td><td>15</td><td>41</td><td>17</td><td style="font-weight:700;color:#2d4d7a;">105</td></tr></tbody></table></div></details><details class="ch-block" open><summary class="ch-summary" style="background:#f0f3f8;">
       <span class="ch-dot lg" style="background:#2e6b4f;"></span>
-      <span class="ch-name">领航</span>
-      <span class="ch-badge">未退款 170单</span>
-      <span class="expand-hint">收起 ▾</span>
-    </summary>
+      <span class="ch-name">领航</span><span class="ch-badge">未退款 170单</span>
+      <span class="expand-hint">收起 ▾</span></summary>
     <div class="table-wrap inner"><table>
-      <thead><tr style="background:#edf2f9;color:#2d4d7a;">
-        <th style="text-align:left;padding-left:24px;">达人名称</th><th>05-04</th><th>05-05</th><th>05-06</th><th>05-07</th><th>05-08</th><th>05-09</th><th>05-10</th><th>合计</th>
-      </tr></thead>
-      <tbody><tr><td class="td-left" style="padding-left:24px;">升学规划雯老师-泓图</td><td></td><td>11</td><td>2</td><td>11</td><td>12</td><td>5</td><td></td><td style="font-weight:700;color:#2d4d7a;">41</td></tr><tr><td class="td-left" style="padding-left:24px;">赵主任讲女生规划</td><td></td><td>5</td><td>11</td><td>13</td><td>4</td><td>5</td><td></td><td style="font-weight:700;color:#2d4d7a;">38</td></tr><tr><td class="td-left" style="padding-left:24px;">马老师升学规划</td><td>1</td><td>2</td><td>5</td><td>10</td><td>2</td><td>1</td><td></td><td style="font-weight:700;color:#2d4d7a;">21</td></tr><tr><td class="td-left" style="padding-left:24px;">刘老师升学规划</td><td>3</td><td>7</td><td>9</td><td></td><td></td><td></td><td></td><td style="font-weight:700;color:#2d4d7a;">19</td></tr><tr><td class="td-left" style="padding-left:24px;">高中生升学规划</td><td>3</td><td>4</td><td>7</td><td></td><td></td><td></td><td></td><td style="font-weight:700;color:#2d4d7a;">14</td></tr><tr><td class="td-left" style="padding-left:24px;">高中班主任张老师升学</td><td></td><td>4</td><td>8</td><td></td><td></td><td></td><td></td><td style="font-weight:700;color:#2d4d7a;">12</td></tr></tbody>
-    </table></div></details><details class="ch-block" open><summary class="ch-summary" style="background:#f0f3f8;">
+      <thead><tr style="background:#edf2f9;color:#2d4d7a;"><th style="text-align:left;padding-left:24px;">达人名称</th><th>05-04</th><th>05-05</th><th>05-06</th><th>05-07</th><th>05-08</th><th>05-09</th><th>05-10</th><th>合计</th></tr></thead>
+      <tbody><tr><td class="td-left" style="padding-left:24px;">升学规划雯老师-泓图</td><td></td><td>11</td><td>2</td><td>11</td><td>12</td><td>5</td><td></td><td style="font-weight:700;color:#2d4d7a;">41</td></tr><tr><td class="td-left" style="padding-left:24px;">赵主任讲女生规划</td><td></td><td>5</td><td>11</td><td>13</td><td>4</td><td>5</td><td></td><td style="font-weight:700;color:#2d4d7a;">38</td></tr><tr><td class="td-left" style="padding-left:24px;">马老师升学规划</td><td>1</td><td>2</td><td>5</td><td>10</td><td>2</td><td>1</td><td></td><td style="font-weight:700;color:#2d4d7a;">21</td></tr><tr><td class="td-left" style="padding-left:24px;">刘老师升学规划</td><td>3</td><td>7</td><td>9</td><td></td><td></td><td></td><td></td><td style="font-weight:700;color:#2d4d7a;">19</td></tr><tr><td class="td-left" style="padding-left:24px;">高中生升学规划</td><td>3</td><td>4</td><td>7</td><td></td><td></td><td></td><td></td><td style="font-weight:700;color:#2d4d7a;">14</td></tr><tr><td class="td-left" style="padding-left:24px;">高中班主任张老师升学</td><td></td><td>4</td><td>8</td><td></td><td></td><td></td><td></td><td style="font-weight:700;color:#2d4d7a;">12</td></tr></tbody></table></div></details><details class="ch-block" open><summary class="ch-summary" style="background:#f0f3f8;">
       <span class="ch-dot lg" style="background:#6b4a38;"></span>
-      <span class="ch-name">福哥电商</span>
-      <span class="ch-badge">未退款 89单</span>
-      <span class="expand-hint">收起 ▾</span>
-    </summary>
+      <span class="ch-name">福哥电商</span><span class="ch-badge">未退款 89单</span>
+      <span class="expand-hint">收起 ▾</span></summary>
     <div class="table-wrap inner"><table>
-      <thead><tr style="background:#edf2f9;color:#2d4d7a;">
-        <th style="text-align:left;padding-left:24px;">达人名称</th><th>05-04</th><th>05-05</th><th>05-06</th><th>05-07</th><th>05-08</th><th>05-09</th><th>05-10</th><th>合计</th>
-      </tr></thead>
-      <tbody><tr><td class="td-left" style="padding-left:24px;">步步高就-聊聊初升高</td><td></td><td></td><td></td><td></td><td>52</td><td>37</td><td></td><td style="font-weight:700;color:#2d4d7a;">89</td></tr></tbody>
-    </table></div></details><details class="ch-block" open><summary class="ch-summary" style="background:#f0f3f8;">
+      <thead><tr style="background:#edf2f9;color:#2d4d7a;"><th style="text-align:left;padding-left:24px;">达人名称</th><th>05-04</th><th>05-05</th><th>05-06</th><th>05-07</th><th>05-08</th><th>05-09</th><th>05-10</th><th>合计</th></tr></thead>
+      <tbody><tr><td class="td-left" style="padding-left:24px;">步步高就-聊聊初升高</td><td></td><td></td><td></td><td></td><td>52</td><td>37</td><td></td><td style="font-weight:700;color:#2d4d7a;">89</td></tr></tbody></table></div></details><details class="ch-block" open><summary class="ch-summary" style="background:#f0f3f8;">
       <span class="ch-dot lg" style="background:#b5451b;"></span>
-      <span class="ch-name">杭州三只咪</span>
-      <span class="ch-badge">未退款 37单</span>
-      <span class="expand-hint">收起 ▾</span>
-    </summary>
+      <span class="ch-name">杭州三只咪</span><span class="ch-badge">未退款 37单</span>
+      <span class="expand-hint">收起 ▾</span></summary>
     <div class="table-wrap inner"><table>
-      <thead><tr style="background:#edf2f9;color:#2d4d7a;">
-        <th style="text-align:left;padding-left:24px;">达人名称</th><th>05-04</th><th>05-05</th><th>05-06</th><th>05-07</th><th>05-08</th><th>05-09</th><th>05-10</th><th>合计</th>
-      </tr></thead>
-      <tbody><tr><td class="td-left" style="padding-left:24px;">刘老师思维课堂88</td><td></td><td>4</td><td>7</td><td>5</td><td>5</td><td></td><td></td><td style="font-weight:700;color:#2d4d7a;">21</td></tr></tbody>
-    </table></div></details><details class="ch-block" open><summary class="ch-summary" style="background:#f0f3f8;">
+      <thead><tr style="background:#edf2f9;color:#2d4d7a;"><th style="text-align:left;padding-left:24px;">达人名称</th><th>05-04</th><th>05-05</th><th>05-06</th><th>05-07</th><th>05-08</th><th>05-09</th><th>05-10</th><th>合计</th></tr></thead>
+      <tbody><tr><td class="td-left" style="padding-left:24px;">刘老师思维课堂88</td><td></td><td>4</td><td>7</td><td>5</td><td>5</td><td></td><td></td><td style="font-weight:700;color:#2d4d7a;">21</td></tr></tbody></table></div></details><details class="ch-block" open><summary class="ch-summary" style="background:#f0f3f8;">
       <span class="ch-dot lg" style="background:#999;"></span>
-      <span class="ch-name">未知渠道</span>
-      <span class="ch-badge">未退款 16单</span>
-      <span class="expand-hint">收起 ▾</span>
-    </summary>
+      <span class="ch-name">未知渠道</span><span class="ch-badge">未退款 16单</span>
+      <span class="expand-hint">收起 ▾</span></summary>
     <div class="table-wrap inner"><table>
-      <thead><tr style="background:#edf2f9;color:#2d4d7a;">
-        <th style="text-align:left;padding-left:24px;">达人名称</th><th>05-04</th><th>05-05</th><th>05-06</th><th>05-07</th><th>05-08</th><th>05-09</th><th>05-10</th><th>合计</th>
-      </tr></thead>
-      <tbody><tr><td class="td-left" style="padding-left:24px;">未知达人</td><td></td><td>10</td><td>1</td><td>7</td><td>4</td><td>1</td><td>5</td><td style="font-weight:700;color:#2d4d7a;">28</td></tr></tbody>
-    </table></div></details>
-</div></div>
-</body></html>
+      <thead><tr style="background:#edf2f9;color:#2d4d7a;"><th style="text-align:left;padding-left:24px;">达人名称</th><th>05-04</th><th>05-05</th><th>05-06</th><th>05-07</th><th>05-08</th><th>05-09</th><th>05-10</th><th>合计</th></tr></thead>
+      <tbody><tr><td class="td-left" style="padding-left:24px;">未知达人</td><td></td><td>10</td><td>1</td><td>7</td><td>4</td><td>1</td><td>5</td><td style="font-weight:700;color:#2d4d7a;">28</td></tr></tbody></table></div></details></div>
+</div></body></html>
